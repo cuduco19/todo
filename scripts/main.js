@@ -122,8 +122,12 @@ tasksList.addEventListener('click', async (e) => {
     editInput.focus();
 
     let canceled = false;
+    let committed = false;
+    
     editInput.addEventListener('blur', async () => {
-      if (canceled) return;
+      if (canceled || committed) 
+        return;
+      committed = true;
       const updatedText = editInput.value.trim() || originalText;
       if (updatedText === originalText) {
         renderTasks(tasksList, tasks, currentFilter);

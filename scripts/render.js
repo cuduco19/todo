@@ -49,9 +49,17 @@ function updateTaskElement(li, task, index, totalCount) {
         checkBox.checked = task.completed;
     }
 
-    const span = li.querySelector(".text");
-    if (span && span.textContent !== task.text) {
+    const editInput = li.querySelector(".edit-input");
+    if (editInput) {
+        const span = document.createElement("span");
+        span.className = "text";
         span.textContent = task.text;
+        editInput.replaceWith(span);
+    } else {
+        const span = li.querySelector(".text");
+        if (span && span.textContent !== task.text) {
+            span.textContent = task.text;
+        }
     }
 
     const upBtn = li.querySelector(".move-up");
