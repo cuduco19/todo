@@ -1,6 +1,6 @@
   const API_ORIGIN = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
   ? 'http://localhost:5119'
-  : 'https://todo-7jq1.onrender.com/api/tasks';
+  : 'https://todo-7jq1.onrender.com';
 
 const AUTH_STORAGE_KEY = 'todo_auth_session';
 
