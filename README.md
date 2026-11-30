@@ -5,13 +5,15 @@ A secure, multi-user, and accessible task manager powered by an **ASP.NET Core 9
 ## Live Demo
 
 - **Live Site (Netlify):** [https://evancru-todo-list.netlify.app](https://evancru-todo-list.netlify.app)
+- **Interactive API Docs (Scalar OpenAPI):** [https://todo-7jq1.onrender.com/scalar/v1](https://todo-7jq1.onrender.com/scalar/v1)
 - **Live REST API (Render):** [https://todo-7jq1.onrender.com](https://todo-7jq1.onrender.com)
 - **Health Check Endpoint:** [https://todo-7jq1.onrender.com/ping](https://todo-7jq1.onrender.com/ping)
 - **Uptime Note:** The API includes an in-memory `/ping` liveness probe monitored on a scheduled interval to keep the Render container warm and prevent cold-start delays without waking the Neon PostgreSQL database.
 
 ## Architecture & Tech Stack
 
-- **Back-End:** ASP.NET Core 9 Web API, JWT Bearer Authentication, `BCrypt.Net-Next`, Entity Framework Core, PostgreSQL (`Npgsql`)
+- **Back-End:** ASP.NET Core 9 Web API, Scalar OpenAPI UI (`Scalar.AspNetCore`), JWT Bearer Authentication, `BCrypt.Net-Next`, Entity Framework Core, PostgreSQL (`Npgsql`)
+
 - **Front-End:** Modular ES6 JavaScript, Keyed DOM reconciliation (`Map`), Optimistic UI updates with rollback, WCAG AA accessibility, `esbuild` bundling
 - **Testing & CI:** `xUnit` integration & multi-user security isolation tests with SQLite in-memory provider + GitHub Actions CI
 
