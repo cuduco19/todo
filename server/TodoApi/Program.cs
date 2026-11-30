@@ -40,8 +40,9 @@ builder.Services.AddCors(options =>
         policy.WithOrigins(
                 "http://localhost:5500",
                 "http://127.0.0.1:5500",
-                "http://localhost:3000", 
-                "https://evancru-todo-list.netlify.app")
+                "http://localhost:3000",
+                "https://evancru-todo-list.netlify.app",
+                "https://todo-7jq1.onrender.com")
               .AllowAnyHeader()
               .AllowAnyMethod());
 });
@@ -55,7 +56,10 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.MapOpenApi();
-app.MapScalarApiReference();
+app.MapScalarApiReference(options =>
+{
+    options.WithProxy(string.Empty);
+});
 
 app.UseCors("FrontendPolicy");
 app.UseAuthentication();
