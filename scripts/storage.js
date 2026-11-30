@@ -55,7 +55,16 @@ async function request(path, options = {}, { auth = true } = {}) {
     let errorMessage = `Request failed (${response.status})`;
     try {
       const data = await response.json();
-      if (data?.message) errorMessage = data.message;
+      if (data?.message) {
+        errorMessage = data.message;
+      } else if (data?.errors && typeof data.errors === 'object') {
+        const firstFieldErrors = Object.values(data.errors).flat();
+        if (firstFieldErrors.length > 0) {
+          errorMessage = firstFieldErrors[0];
+        }
+      } else if (data?.title) {
+        errorMessage = data.title;
+      }
     } catch {
       const text = await response.text();
       if (text) errorMessage = text;

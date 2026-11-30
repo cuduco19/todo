@@ -23,6 +23,7 @@ const authEmailInput = document.getElementById('auth-email');
 const authPasswordInput = document.getElementById('auth-password');
 const authForm = document.getElementById('auth-form');
 const authError = document.getElementById('auth-error');
+const authStatus = document.getElementById('auth-status');
 const authSubmit = document.getElementById('auth-submit');
 const userGreeting = document.getElementById('user-greeting');
 const logoutBtn = document.getElementById('logout-btn');
@@ -52,6 +53,7 @@ function setAuthMode(mode) {
   authNameInput.required = isRegister;
   authSubmit.textContent = isRegister ? 'Create Account' : 'Sign In';
   authError.hidden = true;
+  if (authStatus) authStatus.hidden = true;
 }
 
 function syncAuthView() {
@@ -76,24 +78,38 @@ authForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   authError.hidden = true;
   authSubmit.disabled = true;
-  authSubmit.textContent = authMode === 'register' ? 'Creating account…' : 'Signing in…';
+
+  const isRegister = authMode === 'register';
+  authSubmit.textContent = isRegister ? 'Creating account…' : 'Signing in…';
+
+  let wakeTimer;
+  if (authStatus) {
+    authStatus.textContent = isRegister ? 'Creating your account…' : 'Signing you in…';
+    authStatus.hidden = false;
+    wakeTimer = setTimeout(() => {
+      authStatus.textContent = 'Waking up free-tier server (may take ~30–50s on first visit)…';
+    }, 3000);
+  }
 
   try {
     const email = authEmailInput.value.trim();
     const password = authPasswordInput.value;
-    if (authMode === 'register') {
+    if (isRegister) {
       await registerUser(email, authNameInput.value.trim(), password);
     } else {
       await loginUser(email, password);
     }
     authForm.reset();
+    if (authStatus) authStatus.hidden = true;
     syncAuthView();
   } catch (err) {
+    if (authStatus) authStatus.hidden = true;
     authError.textContent = err.message || 'Authentication failed.';
     authError.hidden = false;
   } finally {
+    clearTimeout(wakeTimer);
     authSubmit.disabled = false;
-    setAuthMode(authMode);
+    authSubmit.textContent = isRegister ? 'Create Account' : 'Sign In';
   }
 });
 
