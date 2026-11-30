@@ -111,3 +111,12 @@
         justify-content: space-between;
     }
 }
+
+.auth-status {
+    margin: 0;
+    padding: 0.55rem 0.75rem;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #1e40af;
+    font-size: 0.875rem;
+}
