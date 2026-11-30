@@ -1,4 +1,8 @@
 import {
+  getSession,
+  clearSession,
+  loginUser,
+  registerUser,
   fetchTasks,
   createTask,
   updateTask,
@@ -8,6 +12,22 @@ import {
 } from './storage.js';
 import { renderTasks } from './render.js';
 
+// Auth Elements
+const authSection = document.getElementById('auth-section');
+const workspaceSection = document.getElementById('workspace-section');
+const tabLogin = document.getElementById('tab-login');
+const tabRegister = document.getElementById('tab-register');
+const registerNameGroup = document.getElementById('register-name-group');
+const authNameInput = document.getElementById('auth-name');
+const authEmailInput = document.getElementById('auth-email');
+const authPasswordInput = document.getElementById('auth-password');
+const authForm = document.getElementById('auth-form');
+const authError = document.getElementById('auth-error');
+const authSubmit = document.getElementById('auth-submit');
+const userGreeting = document.getElementById('user-greeting');
+const logoutBtn = document.getElementById('logout-btn');
+
+// Task Workspace Elements
 const taskForm = document.getElementById('task-form');
 const taskInput = document.getElementById('task-input');
 const tasksList = document.getElementById('tasks');
@@ -17,8 +37,76 @@ const filtersContainer = document.querySelector('.filters');
 const filterButtons = document.querySelectorAll('.filter-btn');
 const loadingStatus = document.getElementById('loading-status');
 
+let authMode = 'login';
 let tasks = [];
 let currentFilter = 'all';
+
+function setAuthMode(mode) {
+  authMode = mode;
+  const isRegister = mode === 'register';
+  tabLogin.classList.toggle('active', !isRegister);
+  tabLogin.setAttribute('aria-selected', String(!isRegister));
+  tabRegister.classList.toggle('active', isRegister);
+  tabRegister.setAttribute('aria-selected', String(isRegister));
+  registerNameGroup.hidden = !isRegister;
+  authNameInput.required = isRegister;
+  authSubmit.textContent = isRegister ? 'Create Account' : 'Sign In';
+  authError.hidden = true;
+}
+
+function syncAuthView() {
+  const session = getSession();
+  if (session?.token) {
+    authSection.hidden = true;
+    workspaceSection.hidden = false;
+    userGreeting.textContent = `Hi, ${session.displayName}`;
+    loadAndRender();
+  } else {
+    tasks = [];
+    tasksList.innerHTML = '';
+    workspaceSection.hidden = true;
+    authSection.hidden = false;
+  }
+}
+
+tabLogin.addEventListener('click', () => setAuthMode('login'));
+tabRegister.addEventListener('click', () => setAuthMode('register'));
+
+authForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  authError.hidden = true;
+  authSubmit.disabled = true;
+  authSubmit.textContent = authMode === 'register' ? 'Creating account…' : 'Signing in…';
+
+  try {
+    const email = authEmailInput.value.trim();
+    const password = authPasswordInput.value;
+    if (authMode === 'register') {
+      await registerUser(email, authNameInput.value.trim(), password);
+    } else {
+      await loginUser(email, password);
+    }
+    authForm.reset();
+    syncAuthView();
+  } catch (err) {
+    authError.textContent = err.message || 'Authentication failed.';
+    authError.hidden = false;
+  } finally {
+    authSubmit.disabled = false;
+    setAuthMode(authMode);
+  }
+});
+
+logoutBtn.addEventListener('click', () => {
+  clearSession();
+  syncAuthView();
+});
+
+window.addEventListener('auth:expired', () => {
+  syncAuthView();
+  authError.textContent = 'Your session expired. Please sign in again.';
+  authError.hidden = false;
+});
 
 async function loadAndRender() {
   let wakeTimer;
@@ -38,7 +126,9 @@ async function loadAndRender() {
   } catch (err) {
     console.error('Failed to load tasks:', err);
     if (loadingStatus) loadingStatus.hidden = true;
-    tasksList.innerHTML = '<li class="task">Unable to connect to the task server.</li>';
+    if (getSession()?.token) {
+      tasksList.innerHTML = '<li class="task">Unable to connect to the task server.</li>';
+    }
   } finally {
     clearTimeout(wakeTimer);
   }
@@ -123,10 +213,8 @@ tasksList.addEventListener('click', async (e) => {
 
     let canceled = false;
     let committed = false;
-    
     editInput.addEventListener('blur', async () => {
-      if (canceled || committed) 
-        return;
+      if (canceled || committed) return;
       committed = true;
       const updatedText = editInput.value.trim() || originalText;
       if (updatedText === originalText) {
@@ -195,4 +283,4 @@ clearAllBtn.addEventListener('click', async () => {
   }
 });
 
-loadAndRender();
+syncAuthView();

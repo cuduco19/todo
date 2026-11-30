@@ -1,34 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To-Do List</title>
-    <meta name="description" content="A lightweight, responsive, and persistent To-Do list application to manage, filter, and reorder your daily tasks.">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>To-Do List</title>
+        <meta name="description" content="A secure, multi-user To-Do list application with JWT authentication and PostgreSQL persistence.">
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>">
 
-    <link rel="stylesheet" href="styles/main.css">
-    <script type="module" src="scripts/main.js"></script> 
-</head>
-<body>
-    <main class="app">
-        <h1>To-Do List</h1>
-        <form id="task-form" aria-label="Add a task">
-            <input id="task-input" type="text" placeholder="Add a new task" required>
-            <button type="submit">Add</button>
-        </form>
-         <!-- NEW: Filter Buttons Container -->
-        <div class="filters">
-            <button id="filter-all" class="filter-btn active" data-filter="all">All</button>
-            <button id="filter-active" class="filter-btn" data-filter="active">Active</button>
-            <button id="filter-completed" class="filter-btn" data-filter="completed">Completed</button>
-        </div>
-        <p id="loading-status" class="loading-status" role="status" aria-live="polite" hidden></p>
-        <ul id="tasks" aria-live="polite"></ul>
-        <div class="actions">
-            <button id="clear-completed">Clear Completed</button>
-            <button id="clear-all">Clear All</button>
-        </div>
-    </main>
-</body>
+        <link rel="stylesheet" href="styles/main.css">
+        <script type="module" src="scripts/main.js"></script>
+    </head>
+    <body>
+        <main class="app">
+            <section id="auth-section" class="auth-section">
+                <h1>To-Do List</h1>
+                <p class="auth-subtitle">Sign in to access your personal tasks.</p>
+
+                <div class="auth-tabs" role="tablist">
+                    <button type="button" id="tab-login" class="auth-tab active" role="tab" aria-selected="true">Sign In</button>
+                    <button type="button" id="tab-register" class="auth-tab" role="tab" aria-selected="false">Create Account</button>
+                </div>
+
+                <form id="auth-form" class="auth-form">
+                    <div id="register-name-group" class="form-group" hidden>
+                        <label for="auth-name">Display Name</label>
+                        <input id="auth-name" type="text" placeholder="Evan Cru" maxlength="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="auth-email">Email</label>
+                        <input id="auth-email" type="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="auth-password">Password</label>
+                        <input id="auth-password" type="password" placeholder="At least 8 characters" minlength="8" required>
+                    </div>
+                    <p id="auth-error" class="auth-error" role="alert" hidden></p>
+                    <button type="submit" id="auth-submit" class="auth-submit">Sign In</button>
+                </form>
+            </section>
+
+            <section id="workspace-section" hidden>
+                <header class="workspace-header">
+                    <h1>To-Do List</h1>
+                    <div class="user-bar">
+                        <span id="user-greeting" class="user-greeting"></span>
+                        <button type="button" id="logout-btn" class="small logout-btn">Logout</button>
+                    </div>
+                </header>
+
+                <form id="task-form" aria-label="Add a task">
+                    <input id="task-input" type="text" placeholder="Add a new task" required>
+                    <button type="submit">Add</button>
+                </form>
+
+                <div class="filters">
+                    <button id="filter-all" class="filter-btn active" data-filter="all">All</button>
+                    <button id="filter-active" class="filter-btn" data-filter="active">Active</button>
+                    <button id="filter-completed" class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+
+                <p id="loading-status" class="loading-status" role="status" aria-live="polite" hidden></p>
+                <ul id="tasks" aria-live="polite"></ul>
+
+                <div class="actions">
+                    <button id="clear-completed">Clear Completed</button>
+                    <button id="clear-all">Clear All</button>
+                </div>
+            </section>
+        </main>
+    </body>
 </html>
