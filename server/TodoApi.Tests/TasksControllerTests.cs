@@ -186,4 +186,21 @@ public class TasksControllerTests : IDisposable
         Assert.Single(remaining);
         Assert.Equal("Keep Me", remaining[0].Title);
     }
+
+    [Fact]
+    public async Task MultiUserIsolation_UserBCannotAccessOrModifyUserATasks()
+    {
+        var createdResult = await _controller.CreateTask(new CreateTaskRequest("User A Secret Task"));
+        var createdTask = Assert.IsType<TaskResponse>(Assert.IsType<CreatedAtActionResult>(createdResult.Result).Value);
+
+        var userBController = CreateControllerForUser("user-b");
+        var userBTasks = Assert.IsAssignableFrom<IEnumerable<TaskResponse>>(
+            Assert.IsType<OkObjectResult>((await userBController.GetTasks("all")).Result).Value);
+        var updateResult = await userBController.UpdateTask(createdTask.Id, new UpdateTaskRequest("Hacked", true));
+        var deleteResult = await userBController.DeleteTask(createdTask.Id);
+
+        Assert.Empty(userBTasks);
+        Assert.IsType<NotFoundResult>(updateResult.Result);
+        Assert.IsType<NotFoundResult>(deleteResult);
+    }
 }

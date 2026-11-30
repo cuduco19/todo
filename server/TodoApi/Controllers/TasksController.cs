@@ -4,15 +4,18 @@ using Microsoft.EntityFrameworkCore;
 using TodoApi.Data;
 using TodoApi.DTOs;
 using TodoApi.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace TodoApi.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class TasksController(AppDbContext db) : ControllerBase
 {
     private string GetCurrentUserId() =>
-        User?.FindFirstValue(ClaimTypes.NameIdentifier) ?? "demo-user";
+        User.FindFirstValue(ClaimTypes.NameIdentifier)
+        ?? throw new UnauthorizedAccessException("User ID claim is missing.");
 
     private static TaskResponse ToResponse(TodoItem item) =>
         new(item.Id, item.Title, item.IsCompleted, item.SortOrder, item.CreatedAt);

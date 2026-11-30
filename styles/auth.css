@@ -1,0 +1,113 @@
+[hidden] {
+    display: none !important;
+}
+
+.auth-subtitle {
+    margin: -0.25rem 0 1rem 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.auth-tab {
+    flex: 1;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid #bcbfc5;
+    font-weight: 600;
+}
+
+.auth-tab:hover {
+    background: rgba(2, 6, 23, 0.04);
+}
+
+.auth-tab.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.form-group label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.form-group input {
+    padding: 0.6rem;
+    border-radius: 8px;
+    border: 1px solid #bcbfc5;
+    font-size: 0.95rem;
+}
+
+.auth-error {
+    margin: 0;
+    padding: 0.55rem 0.75rem;
+    border-radius: 8px;
+    background: #fee2e2;
+    color: #991b1b;
+    font-size: 0.875rem;
+}
+
+.auth-submit {
+    margin-top: 0.25rem;
+    width: 100%;
+}
+
+.workspace-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.workspace-header h1 {
+    margin: 0;
+}
+
+.user-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.user-greeting {
+    font-size: 0.875rem;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.logout-btn {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 450px) {
+    .workspace-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .user-bar {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
