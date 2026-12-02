@@ -7,6 +7,7 @@ namespace TodoApi.Controllers;
 public class HealthController : ControllerBase
 {
     [HttpGet("/ping")]
+    [HttpHead("/ping")]
     [AllowAnonymous]
     public IActionResult Ping()
     {
